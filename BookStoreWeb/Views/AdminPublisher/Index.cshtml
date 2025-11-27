@@ -1,0 +1,30 @@
+﻿@model List<BookStoreWeb.Models.Publisher>
+
+<h2 class="fw-bold mb-3">Quản lý Nhà Xuất Bản</h2>
+
+
+<a href="/AdminPublisher/Create" class="btn btn-success mb-3">+ Thêm NXB</a>
+<a href="/Admin" class="btn btn-secondary mb-3"> Quay lại </a>
+
+<table class="table table-bordered">
+    <thead class="table-primary">
+        <tr>
+            <th>ID</th>
+            <th>Tên nhà xuất bản</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.publisher_id</td>
+                <td>@p.publisher_name</td>
+                <td>
+                    <a href="/AdminPublisher/Edit/@p.publisher_id" class="btn btn-warning btn-sm">Sửa</a>
+                    <a href="/AdminPublisher/Delete/@p.publisher_id" class="btn btn-danger btn-sm">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,255 @@
+﻿@model List<BookStoreWeb.Models.ViewModels.AdminBookViewModel>
+
+
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+    .book-management {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+
+    .management-header {
+        background: white;
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        margin-bottom: 2rem;
+        border-left: 5px solid #28a745;
+    }
+
+    .book-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        border: none;
+        transition: all 0.3s ease;
+        margin-bottom: 1.5rem;
+        overflow: hidden;
+    }
+
+        .book-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+    .book-image {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .book-info {
+        padding: 1.5rem;
+    }
+
+    .book-title {
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: #2c3e50;
+        margin-bottom: 0.5rem;
+        line-height: 1.4;
+    }
+
+    .book-price {
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: #28a745;
+        margin-bottom: 0.5rem;
+    }
+
+    .book-quantity {
+        color: #6c757d;
+        font-size: 0.9rem;
+    }
+
+    .quantity-badge {
+        background: #e9ecef;
+        color: #495057;
+        padding: 0.3rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+
+    .action-buttons {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .btn-edit {
+        background: #007bff;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+        transition: all 0.3s ease;
+        flex: 1;
+    }
+
+        .btn-edit:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+        }
+
+    .btn-delete {
+        background: #dc3545;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+        transition: all 0.3s ease;
+        flex: 1;
+    }
+
+        .btn-delete:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+    .btn-add-book {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 0.75rem 1.5rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+    }
+
+        .btn-add-book:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+        }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+        color: #6c757d;
+    }
+
+    .empty-icon {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+        color: #dee2e6;
+    }
+</style>
+
+<div class="book-management">
+    <div class="container">
+        <!-- Header -->
+        <div class="management-header">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="fw-bold mb-2 text-dark">
+                        <i class="fas fa-book me-2"></i>
+                        Quản lý sách
+                    </h1>
+                    <p class="text-muted mb-0">
+                        Quản lý danh sách sách trong hệ thống - Tổng cộng @Model.Count cuốn sách
+                    </p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <a href="/Admin/CreateBook" class="btn btn-add-book">
+                        <i class="fas fa-plus-circle me-2"></i>
+                        Thêm sách mới
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <!-- Empty State -->
+            <div class="text-center py-5">
+                <div class="empty-icon">
+                    <i class="fas fa-book-open"></i>
+                </div>
+                <h3 class="text-muted mb-3">Chưa có sách nào</h3>
+                <p class="text-muted mb-4">Hãy thêm sách mới vào hệ thống của bạn</p>
+                <a href="/Admin/CreateBook" class="btn btn-add-book">
+                    <i class="fas fa-plus-circle me-2"></i>
+                    Thêm sách đầu tiên
+                </a>
+            </div>
+        }
+        else
+        {
+            <!-- Books Grid -->
+            <div class="row">
+                @foreach (var b in Model)
+                {
+                    <div class="col-xl-3 col-lg-4 col-md-6 mb-4">
+                        <div class="book-card">
+                            <!-- Book Image -->
+                            <div class="p-3 pb-0">
+                                <img src="@b.image_url"
+                                     class="book-image"
+                                     onerror="this.src='https://via.placeholder.com/300x200/6c757d/ffffff?text=No+Image'" />
+                            </div>
+
+                            <!-- Book Info -->
+                            <div class="book-info">
+                                <h5 class="book-title">@b.title</h5>
+
+                                <!-- 👉 Giá -->
+                                <div class="book-price">@b.price.ToString("N0") đ</div>
+
+                                <!-- 👉 Hiển thị Category -->
+                                <p class="text-muted mt-2 mb-1">
+                                    <i class="fas fa-list me-1"></i>
+                                    @b.category_name
+                                </p>
+
+                                <!-- 👉 Hiển thị Author -->
+                                <p class="text-muted mb-1">
+                                    <i class="fas fa-user me-1"></i>
+                                    @b.author_name
+                                </p>
+
+                                <!-- 👉 Hiển thị Publisher -->
+                                <p class="text-muted mb-3">
+                                    <i class="fas fa-building me-1"></i>
+                                    @b.publisher_name
+                                </p>
+
+                                <!-- Tồn kho -->
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="book-quantity">
+                                        <i class="fas fa-box me-1"></i>
+                                        Tồn kho:
+                                    </span>
+                                    <span class="quantity-badge">@b.quantity</span>
+                                </div>
+
+                                <!-- Buttons -->
+                                <div class="action-buttons">
+                                    <a href="/Admin/EditBook?id=@b.book_id" class="btn-edit">
+                                        <i class="fas fa-edit me-1"></i>
+                                        Sửa
+                                    </a>
+                                    <a href="/Admin/DeleteBook?id=@b.book_id"
+                                       class="btn-delete"
+                                       onclick="return confirm('Bạn có chắc chắn muốn xóa sách \" @b.title\" không?');">
+                                        <i class="fas fa-trash me-1"></i>
+                                        Xóa
+                                    </a>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

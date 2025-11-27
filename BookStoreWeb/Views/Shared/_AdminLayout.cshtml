@@ -1,0 +1,286 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Trang quản trị - Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .sidebar {
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 0;
+            color: white;
+            box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            background: rgba(0,0,0,0.2);
+            padding: 2rem 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+            .sidebar-brand i {
+                color: #3498db;
+                font-size: 1.8rem;
+            }
+
+        .sidebar-nav {
+            padding: 1.5rem;
+        }
+
+        .nav-section {
+            margin-bottom: 2rem;
+        }
+
+        .nav-title {
+            color: #95a5a6;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            padding: 0 0.5rem;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            padding: 0.85rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 10px;
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+
+            .sidebar a i {
+                width: 20px;
+                margin-right: 12px;
+                font-size: 1.1rem;
+                transition: all 0.3s ease;
+            }
+
+            .sidebar a:hover {
+                background: rgba(52, 152, 219, 0.1);
+                color: #ecf0f1;
+                border-color: rgba(52, 152, 219, 0.3);
+                transform: translateX(5px);
+            }
+
+                .sidebar a:hover i {
+                    color: #3498db;
+                    transform: scale(1.1);
+                }
+
+        .btn-home {
+            background: linear-gradient(135deg, #6c757d, #5a6268);
+            border: none;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            color: white;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+
+            .btn-home:hover {
+                background: linear-gradient(135deg, #5a6268, #495057);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            }
+
+        .nav-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            margin: 1.5rem 0;
+        }
+
+        .logout-btn {
+            background: rgba(231, 76, 60, 0.1);
+            border: 1px solid rgba(231, 76, 60, 0.3);
+            color: #e74c3c !important;
+        }
+
+            .logout-btn:hover {
+                background: rgba(231, 76, 60, 0.2) !important;
+                border-color: rgba(231, 76, 60, 0.5) !important;
+            }
+
+        .content {
+            margin-left: 280px;
+            padding: 2rem;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        @@media (max-width: 768px) {
+            .sidebar
+
+        {
+            width: 70px;
+            overflow: hidden;
+        }
+
+        .sidebar-header, .nav-title, .sidebar a span {
+            display: none;
+        }
+
+        .sidebar a {
+            justify-content: center;
+            padding: 1rem;
+        }
+
+            .sidebar a i {
+                margin-right: 0;
+                font-size: 1.3rem;
+            }
+
+        .content {
+            margin-left: 70px;
+        }
+
+        }
+
+        /* Active state for current page */
+        .sidebar a.active {
+            background: rgba(52, 152, 219, 0.2);
+            color: #3498db;
+            border-color: rgba(52, 152, 219, 0.4);
+        }
+
+            .sidebar a.active i {
+                color: #3498db;
+            }
+
+        /* Smooth transitions */
+        .sidebar, .content {
+            transition: all 0.3s ease;
+        }
+
+        /* Scrollbar styling for sidebar */
+        .sidebar-nav::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar-nav::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .sidebar-nav::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <!-- Sidebar Header -->
+        <div class="sidebar-header">
+            <a href="/Admin/Index" class="sidebar-brand">
+                <i class="fas fa-crown"></i>
+                <span>ADMIN PANEL</span>
+            </a>
+        </div>
+
+        <!-- Navigation -->
+        <div class="sidebar-nav">
+            <!-- Quick Action -->
+            <a href="/Home/Index" class="btn btn-home w-100">
+                <i class="fas fa-arrow-left me-2"></i>
+                <span>Quay về trang Home</span>
+            </a>
+
+            <!-- Main Navigation -->
+            <div class="nav-section">
+                <div class="nav-title">Quản lý chính</div>
+                <a href="/Admin/Index">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>🏠 Dashboard</span>
+                </a>
+                <a href="/Admin/Books">
+                    <i class="fas fa-book"></i>
+                    <span>📚 Quản lý sách</span>
+                </a>
+                <li class="nav-item">
+                    <a href="/AdminCategory" class="nav-link">
+                        <i class="fas fa-tags me-2"></i> Danh mục sách
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/AdminAuthor" class="nav-link">Quản lý tác giả</a>
+                </li>
+                <li><a href="/AdminPublisher">Quản lý Nhà Xuất Bản</a></li>
+
+                <a href="/Admin/Orders">
+                    <i class="fas fa-receipt"></i>
+                    <span>🧾 Quản lý đơn hàng</span>
+                </a>
+                <a href="/Admin/Users">
+                    <i class="fas fa-users"></i>
+                    <span>👤 Quản lý người dùng</span>
+                </a>
+            </div>
+
+            <!-- Divider -->
+            <div class="nav-divider"></div>
+
+            <!-- Additional Actions -->
+            <div class="nav-section">
+                <div class="nav-title">Tác vụ khác</div>
+                <a href="/Home/Index">
+                    <i class="fas fa-globe"></i>
+                    <span>← Quay về website</span>
+                </a>
+                <a href="/Account/Logout" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>🚪 Đăng xuất</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="content">
+        @RenderBody()
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Add active class to current page link
+        document.addEventListener('DOMContentLoaded', function() {
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll('.sidebar a');
+
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPath) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

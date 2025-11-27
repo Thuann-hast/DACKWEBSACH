@@ -1,0 +1,241 @@
+﻿@model BookStoreWeb.Models.Category
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+    .category-form-container {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border: none;
+        padding: 2.5rem;
+        border-left: 6px solid #28a745;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .form-header {
+        border-bottom: 2px solid #e9ecef;
+        padding-bottom: 1.5rem;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .form-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-subtitle {
+        color: #6c757d;
+        font-size: 1.1rem;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 0.75rem;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+    }
+
+        .form-label i {
+            color: #28a745;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+    .form-control {
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        padding: 0.85rem 1.25rem;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        background: #f8f9fa;
+    }
+
+        .form-control:focus {
+            border-color: #28a745;
+            box-shadow: 0 0 0 0.3rem rgba(40, 167, 69, 0.1);
+            background: white;
+            transform: translateY(-2px);
+        }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 1rem 2.5rem;
+        font-weight: 600;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 20px rgba(40, 167, 69, 0.3);
+        flex: 1;
+    }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4);
+            background: linear-gradient(135deg, #218838, #1e9c7a);
+        }
+
+    .btn-cancel {
+        background: #6c757d;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 1rem 2.5rem;
+        font-weight: 600;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+        flex: 1;
+    }
+
+        .btn-cancel:hover {
+            background: #5a6268;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.3);
+        }
+
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2.5rem;
+    }
+
+    .input-group {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6c757d;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus + .input-icon {
+        color: #28a745;
+    }
+
+    .form-hint {
+        font-size: 0.9rem;
+        color: #6c757d;
+        margin-top: 0.5rem;
+        padding-left: 2rem;
+        font-style: italic;
+    }
+
+    .category-icon {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+        .category-icon i {
+            font-size: 4rem;
+            color: #28a745;
+            background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(32, 201, 151, 0.1));
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            box-shadow: 0 8px 20px rgba(40, 167, 69, 0.2);
+        }
+</style>
+
+<div class="category-form-container">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="form-card">
+                    <!-- Header -->
+                    <div class="form-header">
+                        <div class="category-icon">
+                            <i class="fas fa-folder-plus"></i>
+                        </div>
+                        <h1 class="form-title">Thêm Danh Mục Mới</h1>
+                        <p class="form-subtitle">Tạo danh mục sách mới cho hệ thống</p>
+                    </div>
+
+                    <!-- Form -->
+                    <form method="post">
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-tag"></i>
+                                Tên danh mục
+                            </label>
+                            <div class="input-group">
+                                <input class="form-control" asp-for="category_name"
+                                       placeholder="Nhập tên danh mục..."
+                                       required />
+                                <span class="input-icon">
+                                    <i class="fas fa-edit"></i>
+                                </span>
+                            </div>
+                            <div class="form-hint">
+                                Ví dụ: Văn học, Khoa học, Lập trình, Kinh tế...
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="action-buttons">
+                            <button type="submit" class="btn btn-submit">
+                                <i class="fas fa-plus-circle me-2"></i>
+                                Thêm Danh Mục
+                            </button>
+                            <a href="/AdminCategory" class="btn btn-cancel">
+                                <i class="fas fa-times me-2"></i>
+                                Hủy Bỏ
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Add focus effects
+    document.querySelectorAll('.form-control').forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.querySelector('.input-icon').style.color = '#28a745';
+            this.parentElement.querySelector('.input-icon').style.transform = 'translateY(-50%) scale(1.1)';
+        });
+
+        input.addEventListener('blur', function() {
+            this.parentElement.querySelector('.input-icon').style.color = '#6c757d';
+            this.parentElement.querySelector('.input-icon').style.transform = 'translateY(-50%) scale(1)';
+        });
+    });
+
+    // Form validation enhancement
+    document.querySelector('form').addEventListener('submit', function(e) {
+        const categoryName = document.querySelector('input[name="category_name"]').value.trim();
+        if (!categoryName) {
+            e.preventDefault();
+            const input = document.querySelector('input[name="category_name"]');
+            input.focus();
+            input.style.borderColor = '#dc3545';
+            input.style.boxShadow = '0 0 0 0.3rem rgba(220, 53, 69, 0.1)';
+        }
+    });
+</script>
+</script>

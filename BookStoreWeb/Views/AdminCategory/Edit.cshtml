@@ -1,0 +1,287 @@
+﻿@model BookStoreWeb.Models.Category
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+    .edit-category-container {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+
+    .edit-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border: none;
+        padding: 2.5rem;
+        border-left: 6px solid #007bff;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .form-header {
+        border-bottom: 2px solid #e9ecef;
+        padding-bottom: 1.5rem;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .form-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-subtitle {
+        color: #6c757d;
+        font-size: 1.1rem;
+    }
+
+    .category-icon {
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+        .category-icon i {
+            font-size: 4rem;
+            color: #007bff;
+            background: linear-gradient(135deg, rgba(0, 123, 255, 0.1), rgba(0, 86, 179, 0.1));
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            box-shadow: 0 8px 20px rgba(0, 123, 255, 0.2);
+        }
+
+    .form-label {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 0.75rem;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+    }
+
+        .form-label i {
+            color: #007bff;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+    .form-control {
+        border: 2px solid #e9ecef;
+        border-radius: 12px;
+        padding: 0.85rem 1.25rem;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        background: #f8f9fa;
+    }
+
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 0.3rem rgba(0, 123, 255, 0.1);
+            background: white;
+            transform: translateY(-2px);
+        }
+
+    .btn-save {
+        background: linear-gradient(135deg, #007bff, #0056b3);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 1rem 2.5rem;
+        font-weight: 600;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3);
+        flex: 1;
+    }
+
+        .btn-save:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 123, 255, 0.4);
+            background: linear-gradient(135deg, #0056b3, #004085);
+        }
+
+    .btn-cancel {
+        background: #6c757d;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 1rem 2.5rem;
+        font-weight: 600;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+        flex: 1;
+    }
+
+        .btn-cancel:hover {
+            background: #5a6268;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.3);
+        }
+
+    .action-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 2.5rem;
+    }
+
+    .input-group {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6c757d;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus + .input-icon {
+        color: #007bff;
+        transform: translateY(-50%) scale(1.1);
+    }
+
+    .form-hint {
+        font-size: 0.9rem;
+        color: #6c757d;
+        margin-top: 0.5rem;
+        padding-left: 2rem;
+        font-style: italic;
+    }
+
+    .current-category {
+        background: #e7f3ff;
+        border: 2px solid #007bff;
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    .current-category-label {
+        font-size: 0.9rem;
+        color: #007bff;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .current-category-name {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #0056b3;
+        margin: 0;
+    }
+</style>
+
+<div class="edit-category-container">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="edit-card">
+                    <!-- Header -->
+                    <div class="form-header">
+                        <div class="category-icon">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <h1 class="form-title">Sửa Danh Mục</h1>
+                        <p class="form-subtitle">Cập nhật thông tin danh mục hiện có</p>
+                    </div>
+
+                    <!-- Current Category Info -->
+                    <div class="current-category">
+                        <div class="current-category-label">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Danh mục hiện tại
+                        </div>
+                        <div class="current-category-name">@Model.category_name</div>
+                    </div>
+
+                    <!-- Form -->
+                    <form method="post">
+                        <input type="hidden" asp-for="category_id" />
+
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-tag"></i>
+                                Tên danh mục mới
+                            </label>
+                            <div class="input-group">
+                                <input class="form-control" asp-for="category_name"
+                                       placeholder="Nhập tên danh mục mới..."
+                                       value="@Model.category_name"
+                                       required />
+                                <span class="input-icon">
+                                    <i class="fas fa-edit"></i>
+                                </span>
+                            </div>
+                            <div class="form-hint">
+                                Tên danh mục nên rõ ràng và dễ nhận biết
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="action-buttons">
+                            <button type="submit" class="btn btn-save">
+                                <i class="fas fa-save me-2"></i>
+                                Lưu Thay Đổi
+                            </button>
+                            <a href="/AdminCategory" class="btn btn-cancel">
+                                <i class="fas fa-times me-2"></i>
+                                Hủy Bỏ
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Add focus effects
+    document.querySelectorAll('.form-control').forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.querySelector('.input-icon').style.color = '#007bff';
+            this.parentElement.querySelector('.input-icon').style.transform = 'translateY(-50%) scale(1.1)';
+        });
+
+        input.addEventListener('blur', function() {
+            this.parentElement.querySelector('.input-icon').style.color = '#6c757d';
+            this.parentElement.querySelector('.input-icon').style.transform = 'translateY(-50%) scale(1)';
+        });
+    });
+
+    // Auto-select text when focusing on input
+    document.querySelector('input[name="category_name"]').addEventListener('focus', function() {
+        this.select();
+    });
+
+    // Form validation
+    document.querySelector('form').addEventListener('submit', function(e) {
+        const categoryName = document.querySelector('input[name="category_name"]').value.trim();
+        if (!categoryName) {
+            e.preventDefault();
+            const input = document.querySelector('input[name="category_name"]');
+            input.focus();
+            input.style.borderColor = '#dc3545';
+            input.style.boxShadow = '0 0 0 0.3rem rgba(220, 53, 69, 0.1)';
+
+            // Reset after 2 seconds
+            setTimeout(() => {
+                input.style.borderColor = '#e9ecef';
+                input.style.boxShadow = 'none';
+            }, 2000);
+        }
+    });
+</script>

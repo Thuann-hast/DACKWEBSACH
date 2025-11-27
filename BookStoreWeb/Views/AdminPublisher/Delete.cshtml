@@ -1,0 +1,10 @@
+﻿@model BookStoreWeb.Models.Publisher
+
+<h2 class="fw-bold mb-3">Xóa Nhà Xuất Bản</h2>
+
+<p>Bạn chắc chắn muốn xóa <strong>@Model.publisher_name</strong>?</p>
+
+<form method="post" action="/AdminPublisher/DeleteConfirmed/@Model.publisher_id">
+    <button class="btn btn-danger">Xóa</button>
+    <a href="/AdminPublisher" class="btn btn-secondary">Hủy</a>
+</form>

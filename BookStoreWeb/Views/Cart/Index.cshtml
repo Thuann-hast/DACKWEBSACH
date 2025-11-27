@@ -1,0 +1,299 @@
+﻿@model List<BookStoreWeb.Controllers.CartItemView>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+    .cart-container {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        min-height: 100vh;
+    }
+
+    .cart-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border: none;
+        overflow: hidden;
+    }
+
+    .cart-header {
+        background: linear-gradient(135deg, #007bff, #0056b3);
+        color: white;
+        padding: 1.5rem;
+        border-radius: 15px 15px 0 0;
+    }
+
+    .cart-item {
+        transition: all 0.3s ease;
+        border-bottom: 1px solid #e9ecef;
+        padding: 1.5rem;
+    }
+
+        .cart-item:hover {
+            background: #f8f9fa;
+            transform: translateY(-2px);
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+    .book-image {
+        width: 80px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .quantity-control {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .quantity-btn {
+        width: 35px;
+        height: 35px;
+        border: 1px solid #dee2e6;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .quantity-btn:hover {
+            background: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+    .quantity-input {
+        width: 60px;
+        text-align: center;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 5px;
+        font-weight: bold;
+    }
+
+    .delete-btn {
+        width: 40px;
+        height: 40px;
+        border: none;
+        border-radius: 50%;
+        background: #dc3545;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+    }
+
+        .delete-btn:hover {
+            background: #c82333;
+            transform: scale(1.1);
+        }
+
+    .empty-cart {
+        text-align: center;
+        padding: 4rem 2rem;
+    }
+
+    .empty-cart-icon {
+        font-size: 4rem;
+        color: #6c757d;
+        margin-bottom: 1rem;
+    }
+
+    .summary-card {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: white;
+        border-radius: 15px;
+        padding: 2rem;
+        box-shadow: 0 10px 30px rgba(40, 167, 69, 0.3);
+    }
+
+    .continue-shopping {
+        border-radius: 10px;
+        padding: 12px 30px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .checkout-btn {
+        background: white;
+        color: #28a745;
+        border: none;
+        border-radius: 10px;
+        padding: 12px 30px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,255,255,0.3);
+        }
+
+    .price-highlight {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #28a745;
+    }
+</style>
+
+<div class="cart-container py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="cart-card">
+                    <!-- Header -->
+                    <div class="cart-header">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h2 class="mb-0 fw-bold">
+                                <i class="fas fa-shopping-cart me-2"></i>
+                                Giỏ hàng của bạn
+                            </h2>
+                            <span class="badge bg-light text-primary fs-6">
+                                @Model.Count sản phẩm
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Cart Content -->
+                    <div class="p-4">
+                        @if (!Model.Any())
+                        {
+                            <!-- Empty Cart -->
+                            <div class="empty-cart">
+                                <div class="empty-cart-icon">
+                                    <i class="fas fa-shopping-cart"></i>
+                                </div>
+                                <h3 class="text-muted mb-3">Giỏ hàng của bạn đang trống</h3>
+                                <p class="text-muted mb-4">Hãy thêm những cuốn sách yêu thích vào giỏ hàng!</p>
+                                <a href="/" class="btn btn-primary continue-shopping">
+                                    <i class="fas fa-shopping-bag me-2"></i>
+                                    Tiếp tục mua sắm
+                                </a>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="row">
+                                <!-- Cart Items -->
+                                <div class="col-lg-8">
+                                    @foreach (var item in Model)
+                                    {
+                                        <div class="cart-item">
+                                            <div class="row align-items-center">
+                                                <div class="col-auto">
+                                                    <img src="@item.image_url" class="book-image"
+                                                         onerror="this.src='https://via.placeholder.com/80x100/6c757d/ffffff?text=No+Image'" />
+                                                </div>
+                                                <div class="col">
+                                                    <h5 class="fw-bold mb-1">@item.title</h5>
+                                                    <p class="text-muted mb-0">@item.price.ToString("N0") đ</p>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <div class="quantity-control">
+                                                        <a href="/Cart/Decrease?id=@item.id" class="quantity-btn">
+                                                            <i class="fas fa-minus"></i>
+                                                        </a>
+
+                                                        <input type="text" class="quantity-input" value="@item.quantity" readonly />
+
+                                                        <a href="/Cart/Increase?id=@item.id" class="quantity-btn">
+                                                            <i class="fas fa-plus"></i>
+                                                        </a>
+                                                    </div>
+
+                                                </div>
+                                                <div class="col-auto">
+                                                    <span class="price-highlight">
+                                                        @((item.price * item.quantity).ToString("N0")) đ
+                                                    </span>
+                                                </div>
+                                                <div class="col-auto">
+                                                    <a href="/Cart/Delete?id=@item.id" class="delete-btn">
+                                                        <i class="fas fa-trash"></i>
+                                                    </a>
+                                                    <a href="/Cart/CheckoutOne?id=@item.id" class="btn btn-success">
+                                                        <i class="fas fa-bolt"></i> Mua ngay
+                                                    </a>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+
+                                <!-- Order Summary -->
+                                <div class="col-lg-4">
+                                    <div class="summary-card mt-4 mt-lg-0">
+                                        <h4 class="fw-bold mb-4">
+                                            <i class="fas fa-receipt me-2"></i>
+                                            Tổng đơn hàng
+                                        </h4>
+
+                                        @{
+                                            var total = Model.Sum(item => item.price * item.quantity);
+                                            var shipping = total > 200000 ? 0 : 30000;
+                                            var finalTotal = total + shipping;
+                                        }
+
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span>Tạm tính:</span>
+                                            <span>@total.ToString("N0") đ</span>
+                                        </div>
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <span>Phí vận chuyển:</span>
+                                            <span>@(shipping == 0 ? "MIỄN PHÍ" : shipping.ToString("N0") + " đ")</span>
+                                        </div>
+                                        <hr style="border-color: rgba(255,255,255,0.3);">
+                                        <div class="d-flex justify-content-between mb-4">
+                                            <strong>Tổng cộng:</strong>
+                                            <strong class="fs-5">@finalTotal.ToString("N0") đ</strong>
+                                        </div>
+
+                                        <button class="btn checkout-btn w-100 mb-3">
+                                            <i class="fas fa-credit-card me-2"></i>
+                                            <a href="/Cart/Checkout" class="btn checkout-btn w-100 mb-3">
+                                                <i class="fas fa-credit-card me-2"></i>
+                                                Thanh toán ngay
+                                            </a>
+
+                                        </button>
+
+                                        <a href="/" class="btn btn-outline-light w-100">
+                                            <i class="fas fa-arrow-left me-2"></i>
+                                            Tiếp tục mua sắm
+                                        </a>
+
+                                        @if (shipping == 0)
+                                        {
+                                            <div class="mt-3 p-2 text-center bg-light rounded" style="color: #28a745;">
+                                                <small><i class="fas fa-shipping-fast me-1"></i> Đã được miễn phí vận chuyển</small>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            <div class="mt-3 p-2 text-center bg-light rounded" style="color: #dc3545;">
+                                                <small>Mua thêm @((200000 - total).ToString("N0")) đ để được MIỄN PHÍ VẬN CHUYỂN</small>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>

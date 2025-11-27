@@ -1,0 +1,287 @@
+﻿@model BookStoreWeb.Models.Book
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<style>
+    .book-form-container {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        min-height: 100vh;
+        padding: 2rem 0;
+    }
+
+    .form-card {
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        border: none;
+        padding: 2rem;
+        border-left: 5px solid #28a745;
+    }
+
+    .form-header {
+        border-bottom: 2px solid #e9ecef;
+        padding-bottom: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control {
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        padding: 0.75rem 1rem;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.1);
+        }
+
+    .btn-submit {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+    }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+        }
+
+    .btn-cancel {
+        background: #6c757d;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+    }
+
+        .btn-cancel:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+        }
+
+    .input-group {
+        position: relative;
+    }
+
+    .input-icon {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6c757d;
+        z-index: 3;
+    }
+
+    .form-text-hint {
+        font-size: 0.85rem;
+        color: #6c757d;
+        margin-top: 0.25rem;
+    }
+
+    .preview-image {
+        max-width: 200px;
+        max-height: 200px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        margin-top: 0.5rem;
+        display: none;
+    }
+</style>
+
+
+<div class="book-form-container">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="form-card">
+                    <!-- Header -->
+                    <div class="form-header">
+                        <h1 class="fw-bold text-dark mb-2">
+                            <i class="fas fa-plus-circle me-2"></i>
+                            Thêm sách mới
+                        </h1>
+                        <p class="text-muted mb-0">
+                            Thêm thông tin sách mới vào hệ thống
+                        </p>
+                    </div>
+
+                    <!-- Form -->
+                    <form method="post">
+
+                        <!-- Tên sách -->
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-book me-2"></i>
+                                Tên sách
+                            </label>
+                            <div class="input-group">
+                                <input asp-for="title" class="form-control" placeholder="Nhập tên sách..." />
+                                <span class="input-icon">
+                                    <i class="fas fa-book"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Giá và Số lượng -->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-4">
+                                    <label class="form-label">
+                                        <i class="fas fa-tag me-2"></i>
+                                        Giá (VNĐ)
+                                    </label>
+                                    <div class="input-group">
+                                        <input asp-for="price" class="form-control" type="number" placeholder="0" min="0" />
+                                        <span class="input-icon">
+                                            <i class="fas fa-money-bill-wave"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="mb-4">
+                                    <label class="form-label">
+                                        <i class="fas fa-boxes me-2"></i>
+                                        Số lượng
+                                    </label>
+                                    <div class="input-group">
+                                        <input asp-for="quantity" class="form-control" type="number" placeholder="0" min="0" />
+                                        <span class="input-icon">
+                                            <i class="fas fa-inventory"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Ảnh URL -->
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-image me-2"></i>
+                                Ảnh sách (URL)
+                            </label>
+                            <div class="input-group">
+                                <input asp-for="image_url" class="form-control" placeholder="https://example.com/image.jpg" />
+                                <span class="input-icon">
+                                    <i class="fas fa-link"></i>
+                                </span>
+                            </div>
+                            <img id="imagePreview" class="preview-image" alt="Preview" />
+                        </div>
+
+                        <!-- 🔥 DANH MỤC -->
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-list me-2"></i>Danh mục
+                            </label>
+                            <select asp-for="category_id" class="form-control">
+                                <option value="">-- Chọn danh mục --</option>
+                                @foreach (var c in ViewBag.Categories)
+                                {
+                                    <option value="@c.category_id">@c.category_name</option>
+                                }
+                            </select>
+                        </div>
+
+                        <!-- 🔥 TÁC GIẢ -->
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-pen-fancy me-2"></i>Tác giả
+                            </label>
+                            <select asp-for="author_id" class="form-control">
+                                <option value="">-- Chọn tác giả --</option>
+                                @foreach (var a in ViewBag.Authors)
+                                {
+                                    <option value="@a.author_id">@a.author_name</option>
+                                }
+                            </select>
+                        </div>
+
+                        <!-- 🔥 NHÀ XUẤT BẢN -->
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-building me-2"></i>Nhà xuất bản
+                            </label>
+                            <select asp-for="publisher_id" class="form-control">
+                                <option value="">-- Chọn nhà xuất bản --</option>
+                                @foreach (var p in ViewBag.Publishers)
+                                {
+                                    <option value="@p.publisher_id">@p.publisher_name</option>
+                                }
+                            </select>
+                        </div>
+
+                        <!-- Mô tả -->
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <i class="fas fa-file-alt me-2"></i>
+                                Mô tả sách
+                            </label>
+                            <textarea asp-for="description" class="form-control" rows="5"></textarea>
+                        </div>
+
+                        <!-- Buttons -->
+                        <div class="d-flex gap-3 flex-wrap pt-3">
+                            <button type="submit" class="btn btn-submit">
+                                <i class="fas fa-save me-2"></i>
+                                Lưu sách
+                            </button>
+                            <a href="/Admin/Books" class="btn btn-cancel">
+                                <i class="fas fa-times me-2"></i>
+                                Hủy bỏ
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Preview image when URL changes
+    document.querySelector('input[name="image_url"]').addEventListener('input', function(e) {
+        const preview = document.getElementById('imagePreview');
+        if (e.target.value) {
+            preview.src = e.target.value;
+            preview.style.display = 'block';
+            preview.onerror = function() {
+                preview.style.display = 'none';
+            }
+        } else {
+            preview.style.display = 'none';
+        }
+    });
+
+    // Add focus effects
+    document.querySelectorAll('.form-control').forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.querySelector('.input-icon').style.color = '#007bff';
+        });
+
+        input.addEventListener('blur', function() {
+            this.parentElement.querySelector('.input-icon').style.color = '#6c757d';
+        });
+    });
+</script>

@@ -1,0 +1,135 @@
+﻿@model List<BookStoreWeb.Models.Book>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<style>
+    .user-info-area {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 8px 0;
+    }
+
+    .user-welcome {
+        color: white;
+        margin: 0;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .logout-btn {
+        background: transparent;
+        border: 1px solid white;
+        color: white;
+        padding: 6px 12px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-size: 13px;
+        transition: all 0.3s ease;
+    }
+
+        .logout-btn:hover {
+            background: white;
+            color: #0d6efd;
+            text-decoration: none;
+        }
+
+    .auth-buttons {
+        display: flex;
+        gap: 10px;
+    }
+</style>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary px-4">
+    <a class="navbar-brand fw-bold" href="/">Nhà sách anhT</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarContent">
+        @{
+            var userName = Context.Session.GetString("UserName");
+            var userRole = Context.Session.GetString("UserRole");
+            var userId = Context.Session.GetInt32("UserId");
+        }
+
+        <ul class="navbar-nav ms-auto">
+            <!-- THÔNG TIN TÀI KHOẢN VÀ NÚT ĐĂNG XUẤT -->
+            <li class="nav-item">
+                @if (userId.HasValue && !string.IsNullOrEmpty(userName))
+                {
+                    <div class="user-info-area">
+                        <!-- Avatar và tên -->
+                        <div class="d-flex align-items-center">
+                            <img src="https://cdn-icons-png.flaticon.com/512/1077/1077063.png"
+                                 style="width:28px; height:28px; border-radius:50%; margin-right:8px;" />
+                            <span class="user-welcome">
+                                @userName
+                                @if (!string.IsNullOrEmpty(userRole) && userRole == "admin")
+                                {
+                                    <span class="badge bg-warning ms-1">Admin</span>
+                                }
+                            </span>
+                        </div>
+
+                        <!-- Nút đăng xuất -->
+                        <a href="/Account/Logout" class="logout-btn">
+                            <i class="fas fa-sign-out-alt me-1"></i>Đăng xuất
+                        </a>
+                        <a href="/Cart/Index" class="btn btn-outline-light ms-3">
+                            <i class="fas fa-shopping-cart me-1"></i> Giỏ hàng
+                        </a>
+                        <a href="/Order/MyOrders" class="btn btn-light ms-3">
+                            <i class="fas fa-list"></i> Đơn hàng
+                        </a>
+
+
+                    </div>
+                }
+                else
+                {
+                    <div class="auth-buttons">
+                        <a href="/Account/Login" class="btn btn-outline-light me-2">
+                            <i class="fas fa-sign-in-alt me-1"></i>Đăng nhập
+                        </a>
+                        <a href="/Account/Register" class="btn btn-light">
+                            <i class="fas fa-user-plus me-1"></i>Đăng ký
+                        </a>
+                    </div>
+                }
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container py-5">
+    <h2 class="mb-4 fw-bold">Danh sách sách</h2>
+
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-3">
+                <div class="card shadow-sm border-0" style="border-radius: 14px;">
+                    <img src="@item.image_url"
+                         class="card-img-top"
+                         style="height: 230px; object-fit: cover; border-top-left-radius:14px; border-top-right-radius:14px;" />
+
+                    <div class="card-body">
+                        <h5 class="card-title text-truncate">@item.title</h5>
+                        <p class="text-primary fw-bold">@item.price.ToString("N0") đ</p>
+                        <p class="text-muted mb-2">Số lượng còn: @item.quantity</p>
+
+                        <a href="/Home/Detail?id=@item.book_id"
+                           class="btn btn-outline-primary w-100">
+                            Xem chi tiết
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">

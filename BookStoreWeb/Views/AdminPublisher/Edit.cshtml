@@ -1,0 +1,15 @@
+﻿@model BookStoreWeb.Models.Publisher
+
+<h2 class="fw-bold mb-3">Sửa Nhà Xuất Bản</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="publisher_id" />
+
+    <div class="mb-3">
+        <label class="form-label">Tên NXB</label>
+        <input asp-for="publisher_name" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary">Lưu thay đổi</button>
+    <a href="/AdminPublisher" class="btn btn-secondary">Hủy</a>
+</form>
